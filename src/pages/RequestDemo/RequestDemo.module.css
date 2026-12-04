@@ -1,436 +1,368 @@
 .page {
-  flex: 1;
   display: flex;
+  flex: 1;
   align-items: center;
-  justify-content: center;
-  padding: 56px 20px 72px;
+  padding-block: clamp(12px, 2.5vh, 48px);
+  background:
+    radial-gradient(50% 60% at 100% 0%, rgb(42 170 219 / 0.14), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgb(42 170 219 / 0.1), transparent 70%),
+    var(--bg);
 }
 
-.wizard {
-  width: 100%;
-  max-width: 640px;
+/* Every size below is in em, so the page grows with the screen but never outgrows its height. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(20px, 2.2vw, 48px);
+  max-width: 1900px;
+  margin-inline: auto;
+  font-size: clamp(14px, min(0.95vw, 1.8vh), 22px);
 }
 
 .intro {
-  text-align: center;
-  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.6em 2.4em;
+  border-radius: 1.4em;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(42 170 219 / 0.3), transparent 55%),
+    var(--navy-900);
+  box-shadow: var(--shadow-lifted);
+  color: var(--on-dark-muted);
 }
 
-.eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+.title {
+  font-size: 2.4em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 0.8em;
+  font-size: 1.15em;
+  line-height: 1.55;
+}
+
+.agendaTitle {
+  margin-top: 1.8em;
+  font-size: 0.95em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-700);
-  margin-bottom: 10px;
+  color: var(--accent-line);
 }
 
-.introLine {
-  font-size: 16px;
-  color: var(--ink-700);
-  max-width: 44ch;
-  margin-inline: auto;
+.agenda {
+  display: grid;
+  gap: 1em;
+  margin: 1.2em 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: agenda;
 }
 
-/* --- Card --- */
+.agenda li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1em;
+  font-size: 1.05em;
+  line-height: 1.45;
+  color: #fff;
+  counter-increment: agenda;
+}
+
+.agenda li::before {
+  content: counter(agenda);
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 2.3em;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radius-full);
+  background: rgb(255 255 255 / 0.1);
+  font-weight: 700;
+}
+
+.reply {
+  margin-top: 1.8em;
+  padding-top: 1.2em;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  line-height: 1.8;
+}
+
+.reply a {
+  display: inline-block;
+  color: #fff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.intro :focus-visible {
+  outline-color: #fff;
+}
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 44px 48px;
-  box-shadow: var(--shadow-lifted);
-  min-height: 440px;
   display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 35em;
+  padding: 1.6em 2.2em;
+  border: 1px solid var(--line);
+  border-radius: 1.4em;
+  background: var(--surface);
+  box-shadow: var(--shadow-lifted);
+}
+
+.form {
+  display: flex;
+  flex: 1;
   flex-direction: column;
 }
 
-.cardTitle {
-  font-size: 24px;
+.progressLabel {
+  font-size: 0.93em;
   font-weight: 600;
-}
-
-.cardSubtitle {
-  margin-top: 8px;
-  font-size: 14.5px;
   color: var(--ink-500);
 }
 
-/* --- Stepper chrome --- */
-
-.progressRow {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 14px;
-}
-
-.backChevron {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink-700);
-  cursor: pointer;
-}
-
-.backChevron:hover {
-  border-color: var(--ink-500);
-  color: var(--ink-900);
-}
-
 .progressTrack {
-  height: 4px;
+  display: block;
+  flex: none;
+  height: 0.4em;
+  margin-top: 0.6em;
+  overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--surface-sunken);
-  overflow: hidden;
 }
 
 .progressFill {
   display: block;
   height: 100%;
-  background: var(--accent-700);
   border-radius: var(--radius-full);
-  transition: width 0.25s ease;
-}
-
-.progressLabel {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-500);
-  white-space: nowrap;
+  background: linear-gradient(90deg, var(--accent-700), var(--brand-cyan));
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 .stepTitle {
-  margin-top: 36px;
-  font-size: clamp(26px, 4vw, 36px);
-  font-weight: 600;
+  margin-top: 0.7em;
+  font-size: 1.6em;
+  color: var(--navy-900);
 }
 
-.stepSubtitle {
-  margin-top: 10px;
-  font-size: 15px;
+.stepTitle:focus {
+  outline: none;
+}
+
+.muted {
+  margin-top: 0.6em;
   color: var(--ink-500);
 }
 
-.stepBody {
-  margin-top: 32px;
-  flex: 1;
+.body {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1em;
+  margin-top: 1em;
+  animation: enter 0.25s ease-out;
 }
-
-/* --- Fields --- */
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.label {
-  font-size: 11.5px;
+  gap: 0.4em;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-500);
 }
 
 .field input,
 .field textarea {
   width: 100%;
-  font: inherit;
-  font-size: 14px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
+  min-height: max(46px, 3.2em);
+  padding: 0.6em 0.85em;
   border: 1px solid var(--line-strong);
-  background: var(--bg);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: 400 max(16px, 1.05em) var(--font-body);
   color: var(--ink-900);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.field input::placeholder,
-.field textarea::placeholder {
-  color: var(--ink-300);
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
 }
 
 .field input:focus,
 .field textarea:focus {
-  outline: none;
-  border-color: var(--accent-600);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--accent-700);
+  box-shadow: 0 0 0 3px rgb(42 170 219 / 0.22);
 }
 
 .field textarea {
-  resize: vertical;
-  min-height: 72px;
+  resize: none;
+}
+
+.field textarea::placeholder {
+  color: var(--ink-500);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger-600);
 }
 
 .error {
-  font-size: 12px;
+  font-size: 0.93em;
+  font-weight: 500;
   color: var(--danger-600);
 }
 
-.submitError {
-  margin-top: 20px;
-  padding: 10px 14px;
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: 0.5em;
+  padding: 0;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55em;
+}
+
+.chip,
+.check {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(44px, 3em);
+  padding: 0 0.9em;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: #fbeae6;
-  color: var(--danger-600);
-  font-size: 13px;
+  background: var(--surface);
+  color: var(--ink-900);
+  font-size: 0.97em;
+  cursor: pointer;
+  transition: background 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.chip:hover,
+.check:hover {
+  border-color: var(--accent-700);
+  background: var(--accent-soft);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--accent-700);
+  background: var(--accent-700);
+  color: #fff;
+}
+
+.check {
+  gap: 0.65em;
+}
+
+.check:has(input:checked) {
+  border-color: var(--accent-700);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-700);
+}
+
+.check input {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0;
+  accent-color: var(--accent-700);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1em;
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.2em;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding-top: 2em;
+}
+
+.notes .field,
+.notes textarea {
+  flex: 1;
+}
+
+.chosen {
+  padding: 0.8em 1em;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent-700);
 }
 
 .honeypot {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
+  padding: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
   border: 0;
 }
 
-.heroInput {
-  width: 100%;
-  font-family: var(--font-display);
-  font-size: clamp(24px, 4vw, 34px);
-  font-weight: 500;
-  padding: 8px 2px 16px;
-  border: none;
-  border-bottom: 2px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink-900);
-  transition: border-color 0.15s ease;
-}
-
-.heroInput::placeholder {
-  color: var(--ink-300);
-}
-
-.heroInput:focus {
-  outline: none;
-  border-color: var(--accent-700);
-}
-
-/* --- Single-select chips (environment size) --- */
-
-.chipGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.pickChip {
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--line-strong);
-  background: var(--surface);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink-700);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.pickChip:hover {
-  border-color: var(--ink-500);
-}
-
-.pickChip[data-selected='true'] {
-  border-color: var(--accent-700);
-  background: var(--accent-soft);
-  color: var(--accent-900);
-}
-
-/* --- Multi-select cards (interests) --- */
-
-.cardList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.optionCard {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--line-strong);
-  background: var(--surface);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink-700);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.optionCard:hover {
-  border-color: var(--ink-500);
-}
-
-.optionCard[data-selected='true'] {
-  border-color: var(--accent-700);
-  background: var(--accent-soft);
-  color: var(--accent-900);
-}
-
-.optionCard input {
-  position: absolute;
-  opacity: 0;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  cursor: pointer;
-}
-
-.optionCardCheck {
-  flex-shrink: 0;
-  width: 19px;
-  height: 19px;
-  border-radius: 5px;
-  border: 1.5px solid var(--line-strong);
-  background: var(--surface);
-  position: relative;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.optionCard[data-selected='true'] .optionCardCheck {
-  background: var(--accent-700);
-  border-color: var(--accent-700);
-}
-
-.optionCard[data-selected='true'] .optionCardCheck::after {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 1px;
-  width: 6px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-.optionCard input:focus-visible + .optionCardCheck {
-  outline: 2px solid var(--accent-600);
-  outline-offset: 2px;
-}
-
-/* --- Date chip picker --- */
-
-.dateChips {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.dateChip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  min-width: 64px;
-  padding: 12px 8px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--line-strong);
-  background: var(--surface);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.dateChip:hover {
-  border-color: var(--ink-500);
-}
-
-.dateChip[data-selected='true'] {
-  border-color: var(--accent-700);
-  background: var(--accent-700);
-}
-
-.dateChipDay {
-  font-size: 11.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-500);
-}
-
-.dateChip[data-selected='true'] .dateChipDay {
-  color: var(--accent-soft);
-}
-
-.dateChipNum {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--ink-900);
-}
-
-.dateChip[data-selected='true'] .dateChipNum {
-  color: #fff;
-}
-
-.dateCustomToggle {
-  margin-top: 16px;
-  padding: 0;
-  border: none;
-  background: none;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--accent-700);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.dateCustomInput {
-  margin-top: 16px;
-  width: 100%;
-  font: inherit;
-  font-size: 14px;
-  padding: 10px 12px;
+.submitError {
+  margin-top: 1em;
+  padding: 0.75em 1em;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--ink-900);
+  background: var(--danger-soft);
+  color: var(--danger-600);
 }
 
-.dateCustomInput:focus {
-  outline: none;
-  border-color: var(--accent-600);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+.buttons {
+  display: flex;
+  gap: 0.85em;
+  margin-top: auto;
+  padding-top: 1.1em;
 }
 
-/* --- Submit / footer --- */
+.submitButton,
+.backButton {
+  min-height: max(46px, 3.2em);
+  padding: 0 1.7em;
+  border-radius: var(--radius-sm);
+  font-size: 1.05em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease-out;
+}
 
 .submitButton {
-  margin-top: 32px;
-  width: 100%;
-  padding: 15px 20px;
-  border: none;
-  border-radius: var(--radius-sm);
+  flex: 1;
+  border: 0;
   background: var(--accent-700);
   color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
 }
 
 .submitButton:hover:not(:disabled) {
   background: var(--accent-900);
-}
-
-.submitButton:active:not(:disabled) {
-  transform: translateY(1px);
 }
 
 .submitButton:disabled {
@@ -438,55 +370,147 @@
   cursor: progress;
 }
 
+.backButton {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-900);
+}
+
 .fineprint {
-  margin-top: 14px;
-  font-size: 12.5px;
+  margin-top: 0.7em;
+  font-size: 0.9em;
   text-align: center;
   color: var(--ink-500);
 }
 
 .success {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 24px 0;
-  margin: auto 0;
 }
 
 .successMark {
-  display: inline-grid;
+  display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 3.8em;
+  height: 3.8em;
   border-radius: var(--radius-full);
   background: var(--accent-soft);
   color: var(--accent-700);
-  font-size: 20px;
-  margin-bottom: 18px;
+  font-size: 1.4em;
 }
 
-.secondaryButton {
-  margin-top: 22px;
-  padding: 11px 20px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-700);
-  cursor: pointer;
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
 }
 
-.secondaryButton:hover {
-  border-color: var(--ink-500);
-  color: var(--ink-900);
-}
-
-@media (max-width: 620px) {
-  .card {
-    padding: 32px 24px;
-    min-height: 0;
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 15px;
   }
 
-  .chipGrid {
-    grid-template-columns: 1fr;
+  .intro {
+    padding: 1.6em 1.4em;
+  }
+
+  .title {
+    font-size: 1.9em;
+  }
+
+  /* The form comes before the agenda detail on small screens. */
+  .agendaTitle,
+  .agenda,
+  .reply {
+    display: none;
+  }
+
+  .card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .schedule,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notes {
+    padding-top: 0;
+  }
+
+  .notes textarea {
+    min-height: 7em;
+  }
+
+  .card {
+    padding: 1.4em 1.1em;
+  }
+}
+
+/* Short laptop screens: tighten the spacing so each step fits without scrolling. */
+@media (min-width: 961px) and (max-height: 760px) {
+  .page {
+    padding-block: 10px;
+  }
+
+  .grid {
+    font-size: 13.5px;
+  }
+
+  .intro {
+    padding: 1.4em 2em;
+  }
+
+  .title {
+    font-size: 1.9em;
+  }
+
+  .agendaTitle,
+  .reply {
+    margin-top: 1.1em;
+  }
+
+  .reply {
+    padding-top: 0.8em;
+  }
+
+  .agenda {
+    gap: 0.7em;
+    margin-top: 0.8em;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 1em 1.8em;
+  }
+
+  .stepTitle {
+    margin-top: 0.4em;
+    font-size: 1.4em;
+  }
+
+  .body {
+    gap: 0.7em;
+    margin-top: 0.7em;
+  }
+
+  .field input,
+  .chip,
+  .check,
+  .submitButton,
+  .backButton {
+    min-height: 40px;
+  }
+
+  .buttons {
+    padding-top: 0.8em;
   }
 }

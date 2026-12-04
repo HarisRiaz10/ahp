@@ -1,59 +1,66 @@
 .hero {
-  padding-block: 72px 56px;
+  padding-block: 64px 80px;
 }
 
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 48px;
   align-items: center;
 }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-700);
   margin-bottom: 16px;
+  text-wrap: balance;
 }
 
 .headline {
-  font-size: clamp(36px, 5vw, 56px);
-  font-weight: 600;
-  max-width: 14ch;
+  font-size: clamp(32px, 2.9vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--navy-900);
 }
 
-.headline em {
-  font-style: italic;
-  color: var(--accent-700);
+/* One sentence per line, each wrapping evenly. */
+.headline span {
+  display: block;
+  text-wrap: balance;
 }
 
 .lede {
-  margin-top: 22px;
-  max-width: 48ch;
-  font-size: 17px;
+  margin-top: 20px;
+  max-width: 52ch;
+  font-size: clamp(17px, 1.05vw, 19px);
   line-height: 1.6;
   color: var(--ink-700);
 }
 
-.heroActions {
-  margin-top: 32px;
+.actions {
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
 .primaryButton,
-.secondaryButton {
+.secondaryButton,
+.ctaButton {
   display: inline-flex;
   align-items: center;
-  padding: 13px 24px;
-  border-radius: var(--radius-full);
-  font-size: 14.5px;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease-out, border-color 0.15s ease-out, transform 0.15s ease-out;
 }
 
 .primaryButton {
@@ -67,162 +74,447 @@
 
 .secondaryButton {
   border: 1px solid var(--line-strong);
+  background: var(--surface);
   color: var(--ink-900);
 }
 
 .secondaryButton:hover {
-  border-color: var(--ink-500);
   background: var(--surface-sunken);
 }
 
-.heroArt {
-  display: flex;
-  justify-content: center;
+.primaryButton:active,
+.secondaryButton:active,
+.ctaButton:active {
+  transform: translateY(1px);
 }
 
-.section {
-  padding-block: 64px;
-}
-
-.sectionSunken {
-  background: var(--surface-sunken);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.sectionTitle {
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 600;
-  max-width: 20ch;
-  margin-bottom: 40px;
-}
-
-.valueGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.valueCard {
-  background: var(--surface);
+.moduleCard img {
+  width: 100%;
+  height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 28px;
+  background: var(--surface);
 }
 
-.valueIcon {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-full);
-  background: var(--accent-soft);
-  color: var(--accent-700);
-  margin-bottom: 18px;
-}
-
-.valueTitle {
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.valueDesc {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-500);
-}
-
-.stepGrid {
+.factGrid,
+.availableGrid,
+.roadmapGrid,
+.securityGrid {
+  list-style: none;
+  margin-block: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.stepCard {
-  border-top: 2px solid var(--line-strong);
-  padding-top: 20px;
-}
-
-.stepNum {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--pop-600);
-  margin-bottom: 14px;
-}
-
-.stepTitle {
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.stepDesc {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-500);
-}
-
-.ctaBand {
-  padding-block: 56px;
-  background: var(--ink-900);
-  color: var(--bg);
-}
-
-.ctaInner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
   gap: 24px;
 }
 
-.ctaTitle {
-  font-family: var(--font-display);
-  font-size: clamp(22px, 3vw, 28px);
-  font-weight: 600;
-  color: var(--bg);
+/* One card that bridges the hero and the modules. The 1px gaps over a line-coloured background draw the dividers. */
+.facts {
+  position: relative;
+  padding-inline: var(--gutter);
+  margin-top: -32px;
 }
 
-.ctaSubtitle {
-  margin-top: 8px;
-  color: #c3cac6;
-  font-size: 14.5px;
+.factGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--line);
+  box-shadow: var(--shadow-raised);
+}
+
+.factGrid li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: clamp(22px, 2vw, 32px);
+  background: var(--surface);
+}
+
+.factIcon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-700);
+  transition: background 0.18s ease-out, color 0.18s ease-out;
+}
+
+.factGrid li:hover .factIcon {
+  background: var(--accent-700);
+  color: #fff;
+}
+
+.factGrid strong {
+  align-self: end;
+  font-size: clamp(17px, 1.15vw, 19px);
+  line-height: 1.35;
+  color: var(--navy-900);
+}
+
+.factGrid li > span:last-child {
+  font-size: 15px;
+  color: var(--ink-700);
+}
+
+.section {
+  padding-block: 96px;
+}
+
+.sunken {
+  background: var(--surface-sunken);
+  border-block: 1px solid var(--line);
+}
+
+.sectionTitle,
+.roadmapTitle {
+  font-size: clamp(28px, 3vw, 36px);
+  max-width: 32ch;
+  margin-bottom: 40px;
+  text-wrap: balance;
+  color: var(--navy-900);
+}
+
+.roadmapTitle {
+  margin: 72px 0 12px;
+  font-size: 24px;
+}
+
+.intro {
+  margin-bottom: 28px;
+  color: var(--ink-700);
+}
+
+.availableGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.moduleCard,
+.roadmapGrid li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.moduleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.moduleCard:hover,
+.moduleCard:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raised);
+}
+
+.moduleCard h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.moduleCard p {
+  color: var(--ink-700);
+}
+
+.moduleCard img {
+  margin-top: auto;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent-700);
+}
+
+.tagLive,
+.tagSoon {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tagLive {
+  background: var(--accent-soft);
+  color: var(--accent-900);
+}
+
+.tagSoon {
+  background: var(--surface-sunken);
+  color: var(--ink-700);
+}
+
+.roadmapGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+}
+
+.roadmapGrid li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.roadmapGrid h3 {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.roadmapGrid p {
+  font-size: 14px;
+  color: var(--ink-700);
+}
+
+.dark {
+  background: var(--navy-900);
+  color: var(--on-dark-muted);
+}
+
+.dark h2,
+.dark h3 {
+  color: #fff;
+}
+
+.dark :focus-visible {
+  outline-color: #fff;
+}
+
+.securityGrid {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+}
+
+.securityGrid li {
+  border-top: 2px solid var(--accent-line);
+  padding-top: 20px;
+}
+
+.securityGrid h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.securityGrid p {
+  font-size: 15px;
+}
+
+.ctaPanel {
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 64px);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(42 170 219 / 0.28), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgb(42 170 219 / 0.2), transparent 42%),
+    var(--navy-900);
+  box-shadow: var(--shadow-lifted);
+  color: var(--on-dark-muted);
+  text-align: center;
+}
+
+.ctaPanel :focus-visible {
+  outline-color: #fff;
+}
+
+.ctaEyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ctaTitle {
+  margin-top: 12px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.ctaPanel h2 {
+  color: #fff;
+}
+
+.ctaText {
+  max-width: 56ch;
+  margin: 14px auto 0;
+  font-size: 17px;
+}
+
+.ctaPoints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1040px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.ctaPoints li {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.07);
+}
+
+.ctaPoints li > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: #fff;
+  color: var(--navy-900);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ctaPoints strong {
+  display: block;
+  margin-bottom: 4px;
+  line-height: 32px;
+  color: #fff;
+}
+
+.ctaPoints p {
+  font-size: 14px;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.ctaGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease-out;
+}
+
+.ctaGhost:hover {
+  background: rgb(255 255 255 / 0.12);
 }
 
 .ctaButton {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  padding: 14px 28px;
-  border-radius: var(--radius-full);
-  background: var(--bg);
-  color: var(--ink-900);
-  font-weight: 600;
-  font-size: 14.5px;
-  text-decoration: none;
-  transition: transform 0.15s ease;
+  background: #fff;
+  color: var(--navy-900);
 }
 
 .ctaButton:hover {
-  transform: translateY(-1px);
+  background: var(--accent-soft);
 }
 
-@media (max-width: 920px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
+/* Reveal headings on scroll where the browser supports it; they are simply visible elsewhere. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sectionTitle {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .roadmapGrid,
+  .securityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1180px) {
+  .factGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .heroGrid,
+  .availableGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroArt {
-    order: -1;
+  .section {
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ctaPoints {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .valueGrid,
-  .stepGrid {
-    grid-template-columns: 1fr;
+
+  .section {
+    padding-block: 56px;
+  }
+}
+
+@media (max-width: 600px) {
+  .factGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding-block: 32px 48px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+  }
+
+  .lede {
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  .actions > a,
+  .ctaActions > a {
+    width: 100%;
+  }
+
+  .roadmapGrid,
+  .securityGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .moduleCard {
+    padding: 20px;
   }
 }

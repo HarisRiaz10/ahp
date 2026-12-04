@@ -1,0 +1,454 @@
+/*
+  Everything is sized from --u, one hundredth of the preview's width, so the whole screen scales like a picture.
+  Charts loop on a shared 10s cycle: build up, hold, reset. Hovering pauses them.
+*/
+@property --n {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: true;
+}
+
+.dash {
+  container-type: inline-size;
+  animation: enter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.dash:hover * {
+  animation-play-state: paused;
+}
+
+.frame {
+  --u: 1cqw;
+  --cycle: 10s;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-lifted);
+  color: var(--ink-900);
+  font-size: calc(1.15 * var(--u));
+  line-height: 1.4;
+  text-align: left;
+}
+
+.frame p {
+  margin: 0;
+}
+
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: calc(17 * var(--u));
+  padding: calc(1.4 * var(--u)) calc(1 * var(--u));
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(0.7 * var(--u));
+  margin-bottom: calc(2 * var(--u));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand img {
+  width: calc(2.4 * var(--u));
+  height: calc(2.4 * var(--u));
+}
+
+.navItem,
+.navActive {
+  padding: calc(0.65 * var(--u)) calc(0.9 * var(--u));
+  border-radius: calc(0.6 * var(--u));
+  color: var(--ink-700);
+  white-space: nowrap;
+}
+
+.navActive {
+  background: var(--accent-soft);
+  color: var(--accent-900);
+  font-weight: 600;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: calc(0.6 * var(--u));
+  margin-top: auto;
+  padding-top: calc(1 * var(--u));
+  border-top: 1px solid var(--line);
+  font-size: calc(1.05 * var(--u));
+}
+
+.user b {
+  display: grid;
+  place-items: center;
+  width: calc(2.2 * var(--u));
+  height: calc(2.2 * var(--u));
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent-700);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: calc(1.2 * var(--u));
+  padding: calc(1.8 * var(--u));
+}
+
+.heading {
+  font-size: calc(1.9 * var(--u));
+  font-weight: 700;
+}
+
+.sub {
+  margin-top: calc(-1 * var(--u)) !important;
+  color: var(--ink-500);
+}
+
+.card {
+  min-width: 0;
+  padding: calc(1.3 * var(--u));
+  border: 1px solid var(--line);
+  border-radius: calc(0.9 * var(--u));
+  background: var(--surface);
+}
+
+.cardTitle {
+  font-weight: 700;
+}
+
+.note {
+  color: var(--ink-500);
+  font-size: calc(1.05 * var(--u));
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(1.2 * var(--u));
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.3 * var(--u));
+  animation: enter 0.6s var(--ease) var(--d) both;
+}
+
+.kpiLabel {
+  overflow: hidden;
+  color: var(--ink-500);
+  font-size: calc(0.9 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Numbers count up: the animated integer is printed through a CSS counter. */
+.count,
+.percent {
+  --n: var(--to);
+  counter-reset: n var(--n);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: count var(--cycle) var(--ease) infinite both;
+}
+
+.count {
+  font-size: calc(2.5 * var(--u));
+  line-height: 1.2;
+}
+
+.count::after {
+  content: counter(n);
+}
+
+.good {
+  color: #0a7d0a;
+}
+
+.bad {
+  color: var(--danger-600);
+}
+
+.liveDot {
+  display: inline-block;
+  width: calc(0.8 * var(--u));
+  height: calc(0.8 * var(--u));
+  margin-right: calc(0.5 * var(--u));
+  border-radius: 50%;
+  background: #0ca30c;
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+.rowWide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: calc(1.2 * var(--u));
+}
+
+.rowThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(1.2 * var(--u));
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  margin-top: calc(0.6 * var(--u));
+}
+
+.chart line {
+  stroke: var(--line);
+}
+
+.chart text {
+  fill: var(--ink-500);
+  font-size: 10px;
+}
+
+.draw {
+  animation: draw var(--cycle) var(--ease) infinite both;
+}
+
+.endPoint {
+  animation: appear var(--cycle) linear infinite both;
+}
+
+.ring {
+  fill: none;
+  stroke: #1b799d;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 1.6s ease-out infinite;
+}
+
+.bars {
+  display: grid;
+  gap: calc(1 * var(--u));
+  margin-top: calc(1.6 * var(--u));
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: calc(8.4 * var(--u)) minmax(0, 1fr) calc(2 * var(--u));
+  align-items: center;
+  gap: calc(0.7 * var(--u));
+  font-size: calc(1.05 * var(--u));
+}
+
+.barRow > span:first-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.track {
+  height: calc(1.7 * var(--u));
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 calc(0.4 * var(--u)) calc(0.4 * var(--u)) 0;
+  transform-origin: left;
+  animation: grow var(--cycle) var(--ease) var(--d) infinite both;
+}
+
+.ringBox {
+  position: relative;
+  width: calc(13 * var(--u));
+  margin: calc(1.2 * var(--u)) auto calc(0.6 * var(--u));
+}
+
+.ringBox svg,
+.donutRow svg {
+  width: 100%;
+  height: auto;
+  transform: rotate(-90deg);
+}
+
+.ringBox circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.percent {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(2.6 * var(--u));
+}
+
+.percent::after {
+  content: counter(n) '%';
+}
+
+.sweep {
+  stroke-dasharray: var(--len) 100;
+  animation: sweep var(--cycle) var(--ease) var(--d, 0s) infinite both;
+}
+
+.centerNote {
+  color: var(--ink-500);
+  font-size: calc(1.05 * var(--u));
+  text-align: center;
+}
+
+.donutRow {
+  display: flex;
+  align-items: center;
+  gap: calc(1 * var(--u));
+  margin-top: calc(1.4 * var(--u));
+}
+
+.donutRow svg {
+  flex: none;
+  width: calc(9.5 * var(--u));
+}
+
+.donutRow circle {
+  fill: none;
+  stroke-width: 15;
+}
+
+.legend {
+  display: grid;
+  flex: 1;
+  gap: calc(0.35 * var(--u));
+  min-width: 0;
+  font-size: calc(0.95 * var(--u));
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: calc(0.4 * var(--u));
+  white-space: nowrap;
+}
+
+.legend i {
+  flex: none;
+  width: calc(0.8 * var(--u));
+  height: calc(0.8 * var(--u));
+  border-radius: calc(0.2 * var(--u));
+}
+
+.legend b {
+  margin-left: auto;
+}
+
+/* Narrow screens: drop the sidebar and enlarge everything so it stays readable. */
+@container (max-width: 560px) {
+  .frame {
+    --u: 1.85cqw;
+  }
+
+  .side {
+    display: none;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rowWide,
+  .rowThree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes count {
+  0%,
+  100% {
+    --n: 0;
+  }
+  22%,
+  93% {
+    --n: var(--to);
+  }
+}
+
+@keyframes grow {
+  0%,
+  100% {
+    transform: scaleX(0);
+  }
+  20%,
+  91% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes draw {
+  0%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+  30%,
+  93% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes appear {
+  0%,
+  26%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  93% {
+    opacity: 1;
+  }
+}
+
+@keyframes sweep {
+  0%,
+  100% {
+    stroke-dasharray: 0 100;
+  }
+  24%,
+  91% {
+    stroke-dasharray: var(--len) 100;
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}

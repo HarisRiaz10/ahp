@@ -1,0 +1,192 @@
+.page {
+  flex: 1;
+  padding-block: 64px 80px;
+  color: var(--ink-700);
+}
+
+.page > * {
+  max-width: 75ch;
+}
+
+.title {
+  font-size: clamp(32px, 4vw, 46px);
+  margin-bottom: 20px;
+}
+
+.page p + p {
+  margin-top: 14px;
+}
+
+/* Privacy policy. Sizes are in em so the page grows with the screen. */
+.privacy {
+  flex: 1;
+  font-size: clamp(16px, 1.05vw, 21px);
+  color: var(--ink-700);
+}
+
+.hero {
+  padding-block: 3em 2.8em;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(50% 90% at 50% 0%, rgb(42 170 219 / 0.18), transparent 75%),
+    var(--accent-soft);
+  text-align: center;
+}
+
+.hero h1 {
+  margin-bottom: 0.3em;
+  font-size: 2.8em;
+  color: var(--navy-900);
+}
+
+.hero p {
+  font-size: 1.1em;
+}
+
+.hero span {
+  display: inline-block;
+  margin-top: 1.2em;
+  padding: 0.4em 1.1em;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--accent-900);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25em;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-block: 2.5em 3.5em;
+}
+
+.card {
+  padding: 1.8em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  line-height: 1.65;
+}
+
+.card p + p {
+  margin-top: 0.7em;
+}
+
+.card h2 {
+  font-size: 1.3em;
+  color: var(--navy-900);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin-bottom: 1em;
+}
+
+.heading span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3em;
+  height: 3em;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-700);
+}
+
+.heading svg {
+  width: 52%;
+  height: 52%;
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5em;
+  margin-top: 1.2em;
+}
+
+.lists h3 {
+  margin-bottom: 0.7em;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-700);
+}
+
+.lists ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lists li {
+  padding: 0.45em 1em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  font-weight: 500;
+  color: var(--ink-900);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  border: 0;
+  background: var(--navy-900);
+  color: var(--on-dark-muted);
+}
+
+.choices h2 {
+  margin-bottom: 0.3em;
+  color: #fff;
+}
+
+.choices a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.4em;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-weight: 600;
+  color: var(--navy-900);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.choices a:focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 800px) {
+  .cards,
+  .lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 1.3em 1.1em;
+  }
+
+  .hero h1 {
+    font-size: 2.2em;
+  }
+}

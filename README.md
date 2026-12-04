@@ -1,21 +1,40 @@
 # AHP IT Navigator — Marketing Site
 
-A standalone three-page marketing/demo-request site for AHP IT Navigator: Home, Request a Demo, and Login. Separate from and unrelated to the SentinelOneView app's own codebase/repo.
+Information and demo-request site for AHP IT Navigator, served at https://info.ahpnavigator.com.
 
 ## Pages
 
-- `/` — Home: hero, value props, how-it-works, closing CTA.
-- `/request-demo` — Demo request form (full name, work email, company, job title, phone, environment size, interests, preferred date, notes). Matches the referenced `ahpnavigator.com/request-demo` layout.
-- `/login` — Login form UI. Submitting redirects to the real AHP IT Navigator app login.
+- `/` — Home: hero with product screenshot, available modules, roadmap, how it works, security, FAQs. Text lives in `src/pages/Home/content.ts`.
+- `/request-demo` — three-step demo request form with a `react-day-picker` calendar.
+- `/privacy` — privacy policy.
+- `/login` — permanent redirect to https://ahpnavigator.com/login.
+- Anything else — 404 page.
 
-Every page shares a top navbar (Home / Request a Demo / Login) with a "Back to Al Hilal Website" link on the right.
+Links and the contact address live in `src/siteConfig.ts`; page titles and descriptions in `src/pageMeta.ts`
+(add new pages there and to `public/sitemap.xml`). The demo form posts to `VITE_API_BASE_URL`.
 
-## Things to fill in before shipping
+## Product visuals
 
-- **`src/siteConfig.ts`**
-  - `ORIGIN_SITE_URL` is a placeholder (`'#'`). Set it to the real Al Hilal website URL.
-  - `APP_LOGIN_URL` is set to `https://ahpnavigator.com/` — update if the real app's login route differs.
-- **Request-demo form submission**: `src/pages/RequestDemo/useDemoForm.ts` currently simulates submission (a timeout, no network call) since this site has no backend of its own. Wire `submit()` up to a real endpoint (an email relay, CRM webhook, or an API route) before relying on it to capture leads.
+The animated dashboard in the hero is drawn in HTML and SVG (`src/pages/Home/DashboardPreview.tsx`). The module
+images in `public/screens/` are screenshots of the real app. Both use made-up sample data; never use customer data.
+
+## Hosting
+
+The build writes `index.html`, `request-demo.html`, `privacy.html` and `404.html`. The host must:
+
+1. serve `/request-demo` and `/privacy` from the matching `.html` file;
+2. serve `404.html` with status 404 for unknown paths (**turn off any "single-page application" fallback**);
+3. return a 301 from `/login` to `https://ahpnavigator.com/login`.
+
+- **Cloudflare Pages:** works as built (`public/_redirects` handles 3).
+- **Cloudflare Workers static assets:** set `assets.not_found_handling` to `"404-page"`.
+- **nginx:**
+
+  ```nginx
+  location ~ ^/login/?$ { return 301 https://ahpnavigator.com/login; }
+  location / { try_files $uri $uri.html $uri/ =404; }
+  error_page 404 /404.html;
+  ```
 
 ## Development
 
