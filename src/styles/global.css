@@ -34,8 +34,9 @@ h3 {
   font-family: var(--font-display);
   color: var(--ink-900);
   margin: 0;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -56,6 +57,25 @@ svg {
   max-width: 100%;
 }
 
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-600);
   outline-offset: 3px;
@@ -63,13 +83,5 @@ svg {
 
 .container {
   width: 100%;
-  max-width: var(--container-width);
-  margin-inline: auto;
-  padding-inline: 32px;
-}
-
-@media (max-width: 640px) {
-  .container {
-    padding-inline: 20px;
-  }
+  padding-inline: var(--gutter);
 }

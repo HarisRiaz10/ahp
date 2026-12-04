@@ -14,6 +14,8 @@ export type SubmitDemoRequestPayload = {
   website?: string
 }
 
+export const SEND_FAILED = "We couldn't send your request. Your answers are still here. Please try again."
+
 type ApiResponse<T> = {
   isSuccessful: boolean
   errorMessage?: string | null
@@ -32,7 +34,7 @@ export async function submitDemoRequest(payload: SubmitDemoRequestPayload): Prom
   const body = (await response.json().catch(() => null)) as ApiResponse<SubmitDemoRequestResponse> | null
 
   if (!response.ok || !body?.isSuccessful) {
-    throw new Error(body?.errorMessage || 'Something went wrong sending your request. Please try again.')
+    throw new Error(body?.errorMessage || SEND_FAILED)
   }
 
   return body.data ?? { message: 'Request received.' }

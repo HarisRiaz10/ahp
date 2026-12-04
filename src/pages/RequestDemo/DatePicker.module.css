@@ -1,0 +1,65 @@
+/* Theme for react-day-picker. Day size follows the screen height, so the whole month stays in view. */
+.wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.6em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+
+.wrap :global(.rdp-root) {
+  --rdp-accent-color: var(--accent-700);
+  --rdp-accent-background-color: var(--accent-soft);
+  --rdp-day-width: 2.8em;
+  --rdp-day-height: clamp(32px, 4.6vh, 2.9em);
+  --rdp-day_button-width: var(--rdp-day-height);
+  --rdp-day_button-height: var(--rdp-day-height);
+  --rdp-nav-height: 2.6em;
+  --rdp-weekday-padding: 0.25em 0;
+}
+
+.wrap :global(.rdp-month_caption) {
+  font-size: 1.1em;
+  color: var(--navy-900);
+}
+
+.wrap :global(.rdp-weekday) {
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.wrap :global(.rdp-day_button) {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wrap :global(.rdp-day:not(.rdp-selected) .rdp-day_button:hover:not(:disabled)) {
+  background: var(--accent-soft);
+}
+
+.wrap :global(.rdp-day_button:disabled) {
+  cursor: default;
+}
+
+.wrap :global(.rdp-today:not(.rdp-outside)) {
+  font-weight: 800;
+}
+
+.wrap :global(.rdp-selected) {
+  font-size: inherit;
+}
+
+.wrap :global(.rdp-selected .rdp-day_button) {
+  border-color: var(--accent-700);
+  background: var(--accent-700);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (min-width: 961px) and (max-height: 760px) {
+  .wrap :global(.rdp-root) {
+    --rdp-day-height: 30px;
+    --rdp-nav-height: 34px;
+  }
+}

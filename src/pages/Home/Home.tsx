@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
-import { VALUE_PROPS } from '@/content/valueProps'
-import { HOW_IT_WORKS } from './content'
-import { NetworkGraphic } from './NetworkGraphic'
+import { CONTACT_EMAIL } from '@/siteConfig'
+import { DashboardPreview } from './DashboardPreview'
+import { Faq } from './Faq'
+import { HowItWorks } from './HowItWorks'
+import { Icon } from './Icon'
+import { AVAILABLE, DEMO_POINTS, FACTS, ROADMAP, SECURITY } from './content'
 import styles from './Home.module.css'
 
 export function Home() {
@@ -10,70 +13,122 @@ export function Home() {
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>
           <div>
-            <p className={styles.eyebrow}>Asset & vulnerability management</p>
+            <p className={styles.eyebrow}>Unified IT asset, cybersecurity &amp; compliance management platform</p>
             <h1 className={styles.headline}>
-              See your whole network. <em>Fix what matters first.</em>
+              <span>Know every device.</span> <span>Fix the risks that matter.</span>
             </h1>
             <p className={styles.lede}>
-              AHP IT Navigator discovers every device, scores what's actually at risk, and proves compliance with reports your auditors
-              will accept — without another dashboard nobody opens.
+              AHP IT Navigator helps organizations of every kind find the servers and devices on their network, scan them for
+              vulnerabilities, keep software licenses in order and report it all for audit.
             </p>
-            <div className={styles.heroActions}>
+            <div className={styles.actions}>
               <Link to="/request-demo" className={styles.primaryButton}>
-                Request a demo
+                Request a 30-minute demo
               </Link>
-              <Link to="/login" className={styles.secondaryButton}>
-                Sign in
+              <Link to="/#how-it-works" className={styles.secondaryButton}>
+                See how it works
               </Link>
             </div>
           </div>
-          <div className={styles.heroArt}>
-            <NetworkGraphic />
-          </div>
+          <DashboardPreview />
         </div>
       </section>
 
-      <section className={styles.section}>
+      <section className={styles.facts} aria-label="Key facts">
+        <ul className={`container ${styles.factGrid}`}>
+          {FACTS.map((fact) => (
+            <li key={fact.title}>
+              <span className={styles.factIcon}>
+                <Icon path={fact.icon} />
+              </span>
+              <strong>{fact.title}</strong>
+              <span>{fact.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.section} id="modules">
         <div className="container">
-          <h2 className={styles.sectionTitle}>One place for discovery, risk and compliance</h2>
-          <div className={styles.valueGrid}>
-            {VALUE_PROPS.map(({ icon: Icon, title, description }) => (
-              <article key={title} className={styles.valueCard}>
-                <span className={styles.valueIcon}>
-                  <Icon />
-                </span>
-                <h3 className={styles.valueTitle}>{title}</h3>
-                <p className={styles.valueDesc}>{description}</p>
+          <h2 className={styles.sectionTitle}>What your IT team can do today</h2>
+          <div className={styles.availableGrid}>
+            {AVAILABLE.map((module) => (
+              <article key={module.title} className={styles.moduleCard}>
+                <span className={styles.tagLive}>Available now</span>
+                <h3>{module.title}</h3>
+                <p>{module.description}</p>
+                <Link to="/request-demo" className={styles.textLink}>
+                  {module.cta} →
+                </Link>
+                <img
+                  src={module.image.src}
+                  width={module.image.width}
+                  height={module.image.height}
+                  alt={module.image.alt}
+                  loading="lazy"
+                />
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section className={`${styles.section} ${styles.sectionSunken}`}>
-        <div className="container">
-          <h2 className={styles.sectionTitle}>How it works</h2>
-          <div className={styles.stepGrid}>
-            {HOW_IT_WORKS.map((step) => (
-              <div key={step.n} className={styles.stepCard}>
-                <span className={styles.stepNum}>{step.n}</span>
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className={styles.stepDesc}>{step.description}</p>
-              </div>
+          <h2 className={styles.roadmapTitle}>Next on the same platform</h2>
+          <p className={styles.intro}>These five modules are not available yet. Mention the one you need in your demo request.</p>
+          <ul className={styles.roadmapGrid}>
+            {ROADMAP.map((module) => (
+              <li key={module.title}>
+                <span className={styles.tagSoon}>Coming soon</span>
+                <h3>{module.title}</h3>
+                <p>{module.description}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className={styles.ctaBand}>
-        <div className={`container ${styles.ctaInner}`}>
-          <div>
-            <h2 className={styles.ctaTitle}>See it on your own network.</h2>
-            <p className={styles.ctaSubtitle}>30 minutes, tailored to your environment. No slides, no commitment.</p>
+      <HowItWorks />
+
+      <section className={`${styles.section} ${styles.dark}`} id="security">
+        <div className="container">
+          <h2 className={styles.sectionTitle}>Built for a network you have to protect</h2>
+          <ul className={styles.securityGrid}>
+            {SECURITY.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Faq />
+
+      <section className={styles.section}>
+        <div className="container">
+          <div className={styles.ctaPanel}>
+            <p className={styles.ctaEyebrow}>30-minute demo</p>
+            <h2 className={styles.ctaTitle}>See it on your own network</h2>
+            <p className={styles.ctaText}>A walkthrough built around your environment and the risks you care about.</p>
+            <ol className={styles.ctaPoints}>
+              {DEMO_POINTS.map((point, i) => (
+                <li key={point.title}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <strong>{point.title}</strong>
+                    <p>{point.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className={styles.ctaActions}>
+              <Link to="/request-demo" className={styles.ctaButton}>
+                Request a demo
+              </Link>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={styles.ctaGhost}>
+                Email our team
+              </a>
+            </div>
           </div>
-          <Link to="/request-demo" className={styles.ctaButton}>
-            Request a demo
-          </Link>
         </div>
       </section>
     </main>
