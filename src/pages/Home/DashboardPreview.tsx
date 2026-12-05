@@ -75,7 +75,7 @@ export function DashboardPreview() {
             {KPIS.map((kpi, i) => (
               <div key={kpi.label} className={`${styles.card} ${styles.kpi}`} style={vars({ '--d': `${i * 0.12}s` })}>
                 <span className={styles.kpiLabel}>{kpi.label}</span>
-                <span className={styles.count} style={vars({ '--to': kpi.value })} />
+                <span className={styles.count}>{kpi.value}</span>
                 <span className={styles.note}>
                   {kpi.live ? <i className={styles.liveDot} /> : null}
                   {kpi.delta ? <b className={kpi.up}>{kpi.delta} </b> : null}
@@ -140,7 +140,7 @@ export function DashboardPreview() {
                   <circle cx="50" cy="50" r="42" stroke="#ececee" />
                   <circle className={styles.sweep} cx="50" cy="50" r="42" stroke="#0ca30c" strokeLinecap="round" pathLength="100" style={vars({ '--len': 83 })} />
                 </svg>
-                <span className={styles.percent} style={vars({ '--to': 83 })} />
+                <span className={styles.percent}>83%</span>
               </div>
               <p className={styles.centerNote}>15 / 18 controls passing</p>
             </div>

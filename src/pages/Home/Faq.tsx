@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { FAQ } from './content'
 import { Icon } from './Icon'
 import home from './Home.module.css'
@@ -7,6 +8,8 @@ import styles from './Faq.module.css'
 const COLUMNS = [FAQ.slice(0, 4), FAQ.slice(4)]
 
 export function Faq() {
+  const [open, setOpen] = useState('')
+
   return (
     <section className={`${home.section} ${styles.section}`} id="faq">
       <div className="container">
@@ -19,18 +22,27 @@ export function Faq() {
         <div className={styles.columns}>
           {COLUMNS.map((items) => (
             <div key={items[0].q} className={styles.column}>
-              {items.map((item) => (
-                // A shared name makes the browser keep one answer open at a time.
-                <details key={item.q} className={styles.item} name="faq">
-                  <summary>
-                    <span className={styles.icon}>
-                      <Icon path={item.icon} />
-                    </span>
-                    {item.q}
-                  </summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
+              {items.map((item) => {
+                const expanded = open === item.q
+                const id = `faq-${FAQ.indexOf(item)}`
+                return (
+                  <div key={item.q} className={expanded ? `${styles.item} ${styles.open}` : styles.item}>
+                    <h3>
+                      <button type="button" id={`${id}-question`} aria-expanded={expanded} aria-controls={id} onClick={() => setOpen(expanded ? '' : item.q)}>
+                        <span className={styles.icon}>
+                          <Icon path={item.icon} />
+                        </span>
+                        {item.q}
+                      </button>
+                    </h3>
+                    <div id={id} className={styles.panel} role="region" aria-labelledby={`${id}-question`}>
+                      <div>
+                        <p>{item.a}</p>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           ))}
         </div>

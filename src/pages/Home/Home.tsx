@@ -4,7 +4,7 @@ import { DashboardPreview } from './DashboardPreview'
 import { Faq } from './Faq'
 import { HowItWorks } from './HowItWorks'
 import { Icon } from './Icon'
-import { AVAILABLE, DEMO_POINTS, FACTS, ROADMAP, SECURITY } from './content'
+import { AVAILABLE, FACTS, ROADMAP, SECURITY } from './content'
 import styles from './Home.module.css'
 
 export function Home() {
@@ -50,7 +50,13 @@ export function Home() {
 
       <section className={styles.section} id="modules">
         <div className="container">
-          <h2 className={styles.sectionTitle}>What your IT team can do today</h2>
+          <h2 className={`${styles.sectionTitle} ${styles.modulesTitle}`}>What your IT team can do today</h2>
+          <p className={styles.status}>
+            <span className={styles.tagLive}>{AVAILABLE.length} modules available now</span>
+            <Link to="/#roadmap" className={styles.tagSoon}>
+              {ROADMAP.length} more on the roadmap ↓
+            </Link>
+          </p>
           <div className={styles.availableGrid}>
             {AVAILABLE.map((module) => (
               <article key={module.title} className={styles.moduleCard}>
@@ -71,8 +77,10 @@ export function Home() {
             ))}
           </div>
 
-          <h2 className={styles.roadmapTitle}>Next on the same platform</h2>
-          <p className={styles.intro}>These five modules are not available yet. Mention the one you need in your demo request.</p>
+          <h2 className={styles.roadmapTitle} id="roadmap">
+            On the roadmap
+          </h2>
+          <p className={styles.intro}>Planned for the same platform. These modules are not part of the product today.</p>
           <ul className={styles.roadmapGrid}>
             {ROADMAP.map((module) => (
               <li key={module.title}>
@@ -108,18 +116,7 @@ export function Home() {
           <div className={styles.ctaPanel}>
             <p className={styles.ctaEyebrow}>30-minute demo</p>
             <h2 className={styles.ctaTitle}>See it on your own network</h2>
-            <p className={styles.ctaText}>A walkthrough built around your environment and the risks you care about.</p>
-            <ol className={styles.ctaPoints}>
-              {DEMO_POINTS.map((point, i) => (
-                <li key={point.title}>
-                  <span aria-hidden="true">{i + 1}</span>
-                  <div>
-                    <strong>{point.title}</strong>
-                    <p>{point.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <p className={styles.ctaText}>See what we find, how we scan it and what your audit report looks like.</p>
             <div className={styles.ctaActions}>
               <Link to="/request-demo" className={styles.ctaButton}>
                 Request a demo

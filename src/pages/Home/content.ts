@@ -129,12 +129,6 @@ export const SECURITY = [
   { title: 'Decisions leave a record', text: 'Changes to a finding’s status keep who made them, when and why.' },
 ] as const
 
-export const DEMO_POINTS = [
-  { title: 'Discover', text: 'What we would find on your network.' },
-  { title: 'Scan', text: 'How we would check it for vulnerabilities.' },
-  { title: 'Report', text: 'What your audit report looks like.' },
-] as const
-
 export const FAQ = [
   { icon: 'M4 5h16v11H4zM9 20h6M12 16v4', q: 'Do I need an agent on every device?', a: 'No. A collector on your network handles discovery. Reading software and patch data needs credentials for the target devices.' },
   { icon: 'M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z', q: 'Do we have to open firewall ports?', a: 'No inbound ports. The collector and scanner node connect outward to the platform.' },
