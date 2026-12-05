@@ -43,6 +43,7 @@ export function HowItWorks() {
             </span>
             <strong>{step.title}</strong>
             {step.description}
+            <em>{step.tags.join(' · ')}</em>
           </p>
 
           <div className={styles.flow}>
@@ -85,22 +86,12 @@ export function HowItWorks() {
               {i === active ? (
                 <span className={styles.progress} aria-hidden="true" onAnimationEnd={() => setActive((i + 1) % HOW_IT_WORKS.length)} />
               ) : null}
-              <div className={styles.stepHead}>
+              <button type="button" aria-current={i === active ? 'step' : undefined} onClick={() => setActive(i)}>
                 <span className={styles.stepNum} aria-hidden="true">
                   {i + 1}
                 </span>
-                <h3>
-                  <button type="button" aria-current={i === active ? 'step' : undefined} onClick={() => setActive(i)}>
-                    {item.title}
-                  </button>
-                </h3>
-              </div>
-              <p>{item.description}</p>
-              <ul className={styles.tags}>
-                {item.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
+                {item.title}
+              </button>
             </li>
           ))}
         </ol>

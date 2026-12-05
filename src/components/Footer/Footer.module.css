@@ -101,6 +101,15 @@
   color: var(--on-dark-muted);
 }
 
+.legal a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.legal a:focus-visible {
+  outline-color: #fff;
+}
+
 .slim {
   margin-top: auto;
 }

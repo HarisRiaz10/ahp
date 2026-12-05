@@ -8,7 +8,9 @@ export function Footer() {
   const { pathname } = useLocation()
   const legal = (
     <div className={styles.legal}>
-      <p className="container">© {YEAR} Al Hilal Projects. All rights reserved.</p>
+      <p className="container">
+        © {YEAR} <a href={PARENT_SITE_URL}>Al Hilal Projects</a>. All rights reserved.
+      </p>
     </div>
   )
 

@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { APP_LOGIN_URL, PARENT_SITE_URL, SECTIONS } from '@/siteConfig'
+import { APP_LOGIN_URL, SECTIONS } from '@/siteConfig'
 import styles from './NavBar.module.css'
 
 // The home page section currently being read, so its link can be marked.
@@ -39,17 +39,6 @@ export function NavBar() {
 
   return (
     <>
-      <div className={styles.topBar}>
-        <div className="container">
-          <a href={PARENT_SITE_URL} className={styles.back}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Back to Al Hilal Projects
-          </a>
-        </div>
-      </div>
-
       <header className={styles.bar}>
         <div className={`container ${styles.inner}`}>
           <Link to="/" className={styles.brand} aria-label="AHP IT Navigator home">
