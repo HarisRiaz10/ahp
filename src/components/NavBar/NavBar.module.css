@@ -40,6 +40,7 @@
 }
 
 .link,
+.parent,
 .login,
 .cta {
   display: inline-flex;
@@ -87,6 +88,17 @@
 
 .link[aria-current]::after {
   transform: scaleX(1);
+}
+
+.parent {
+  gap: 8px;
+  background: var(--accent-soft);
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+.parent:hover {
+  border-color: var(--accent-700);
 }
 
 .login {
@@ -196,6 +208,12 @@
   }
 }
 
+@media (max-width: 1499px) {
+  .backTo {
+    display: none;
+  }
+}
+
 @media (max-width: 1139px) {
   .sections {
     display: none;
@@ -203,6 +221,13 @@
 
   .toggle {
     display: grid;
+  }
+}
+
+/* No room beside the CTA: the menu carries the link. */
+@media (max-width: 799px) {
+  .actions .parent {
+    display: none;
   }
 }
 

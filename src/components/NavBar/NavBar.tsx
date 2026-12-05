@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { APP_LOGIN_URL, SECTIONS } from '@/siteConfig'
+import { APP_LOGIN_URL, PARENT_SITE_URL, SECTIONS } from '@/siteConfig'
 import styles from './NavBar.module.css'
 
 // The home page section currently being read, so its link can be marked.
@@ -53,6 +53,12 @@ export function NavBar() {
           </nav>
 
           <div className={styles.actions}>
+            <a href={PARENT_SITE_URL} className={styles.parent}>
+              <span aria-hidden="true">←</span>
+              <span>
+                <span className={styles.backTo}>Back to </span>Al Hilal Projects
+              </span>
+            </a>
             <a href={APP_LOGIN_URL} className={styles.login}>
               Login
             </a>
@@ -73,6 +79,9 @@ export function NavBar() {
             ×
           </button>
           {sectionLinks(styles.menuLink, closeMenu)}
+          <a href={PARENT_SITE_URL} className={styles.menuLink}>
+            ← Back to Al Hilal Projects
+          </a>
           <a href={APP_LOGIN_URL} className={styles.menuLink}>
             Login
           </a>
